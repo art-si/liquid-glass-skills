@@ -16,6 +16,12 @@ Keep state changes immediate. Animate the visual response independently. Reuse h
 For an exclusive setting use native radio controls. For a toggle use a pressed button. For tabs with matching panels implement the tab list, one focus stop and linked panels. Arrow keys move focus. Activate on focus only when the result is available immediately. With slow panels, let Enter or Space confirm. Respect document direction.
 互斥设置用单选，开关可用有按下状态的按钮。分页签要关联面板，整组保留一个 Tab 焦点入口。方向键移动焦点。内容即时可用才随焦点自动激活，慢加载等待回车或空格确认。检查从右向左布局。
 
+## Selection geometry · 选中层几何
+
+Only move a shared highlight when the visible items form a single predictable row. Compute the count after permission filtering. Give each group its own starting index. For one item, unequal widths or wrapped rows, keep the selected face on the real control unless you can measure it. Check the highlight's leading edge and width against the selected target after a fast reversal. In forced colors use a persistent selected cue and a separate focus indicator.
+
+共享滑块只用于位置可预测的单行选项。按权限过滤后的可见数量计算，每组独立初始化索引。单项、不等宽或换行时，无法准确测量就将选中底色留在真实控件上。快速反向切换后核对滑块起点与宽度。强制颜色模式分别表达持续选中与键盘焦点。
+
 ## Keep the frame inexpensive · 控制每帧开销
 
 - Transition targeted transforms or opacity. Keep the backdrop filter, shadow geometry and layout stable during motion. Avoid per-frame layout reads. 只过渡必要的位移、缩放或透明度，避免每帧重算滤镜、阴影和布局。

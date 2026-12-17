@@ -1,5 +1,11 @@
 # Surfaces & layout · 材质与布局
 
+## Check the mounted surface · 检查实际挂载层
+
+An overlay mounted outside the screen may lose local theme roles. Pass a small set of resolved color, size and edge roles through the host's theme or portal API. Check the mounted panel in light, dark and solid modes. Avoid changing the whole document theme for one sheet. If a header already composites the backdrop, give its close button an opaque or tinted face with an inner edge. A second blur can muddy the icon without revealing more context.
+
+浮层离开页面容器后可能失去局部主题。通过项目的主题或浮层接口传递必要的颜色、尺寸和边缘样式，在明暗和实底模式下检查实际挂载层。避免因单个弹层修改整份文档的主题。标题栏已有背景合成时，关闭键用实底或浅色填充配内亮边，减少重复模糊。
+
 ## Start with the backdrop · 从背景判断
 
 | Situation · 场景 | Decision · 选择 | Failure signal · 退回条件 |

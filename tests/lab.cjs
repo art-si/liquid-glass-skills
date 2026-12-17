@@ -46,6 +46,14 @@ async function run(browser, width, height, zoom = 1) {
       await checkLayout()
     }
     await aligned(0)
+    const target = start[1]
+    await page.mouse.move(target.x + target.width / 2, target.y + target.height / 2)
+    await page.mouse.down()
+    assert.deepEqual(await box(), start)
+    await page.mouse.move(1, 1)
+    await page.mouse.up()
+    await aligned(0)
+    assert.deepEqual(await box(), start)
     await radios.nth(2).tap()
     await radios.nth(1).tap()
     await aligned(1)
@@ -77,6 +85,11 @@ async function run(browser, width, height, zoom = 1) {
     assert.equal(await picker.evaluate(el => getComputedStyle(el).backdropFilter), 'none')
     await radios.last().tap()
     await aligned(2)
+    await page.keyboard.press('ArrowLeft')
+    await aligned(1)
+    const selected = page.locator('.picker :checked + span')
+    assert.equal(await selected.evaluate(el => getComputedStyle(el, '::after').borderTopWidth), '2px')
+    assert.equal(await selected.evaluate(el => getComputedStyle(el).outlineStyle), 'dashed')
     assert.deepEqual(errors, [])
     console.log('PASS', width, height, zoom)
   } finally {

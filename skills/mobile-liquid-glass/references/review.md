@@ -21,6 +21,19 @@ Use the relevant rows. Record the actual device or browser, viewport, zoom, data
 5. **Fallbacks · 降级** — Try unsupported blur, reduced transparency, increased contrast, forced colors and reduced motion separately. Combine static and opaque. State and focus must survive. 无滤镜、减少透明度、增强对比度、强制颜色、减少动态分别测，再组合测静态实底，确认状态与焦点。
 6. **Performance · 性能** — Compare the same scroll path with effects enabled and disabled on the target device. Trace dropped frames, repeated layout and overdraw before prescribing changes. A successful build or desktop emulation cannot certify device performance. 同设备同路径开关效果，记录掉帧、重复布局和过度绘制。编译与桌面模拟不代表真机表现。
 
+## Cross-app regression pass · 跨应用回归
+
+Use one row per route family and one column per shared control. Separate checks on source, target build, browser interaction and a physical device. Inventory opt-outs first. Compare a screen excluded from the new material before and after changing a shared primitive. Avoid selectors that silently restyle every consumer.
+
+按页面类型建行、共享控件建列，分别标记源码、目标端构建、浏览器交互与真机证据。先列出保留独立风格的应用。改共享组件时对照这些应用的样式是否改变，避免用全局选择器覆盖所有使用方。
+
+| Probe · 场景 | How to reproduce and decide · 复现与判断 |
+| --- | --- |
+| Same role · 同类控件 | Compare the same confirmation in an account screen and a business screen at equal width and text scale. Inspect actual title and body sizes, weight, button height and line wrapping. 同宽同字号对照账号页与业务页的确认框，比较实际标题、正文、字重、按钮高度和换行。 |
+| Portal · 外挂弹层 | Open both an inline action sheet and a picker mounted at the document root. Inspect the visible close button, backdrop and focus return in both themes. 对照页内操作面板和挂在文档根部的选择器，在明暗主题检查关闭键、遮罩与焦点返回。 |
+| Press · 按下 | Capture the target rectangle before contact, while held and after dragging outside. Investigate any change beyond rounding. Cancellation must leave the original state. Repeat with a disabled and a busy control. 记录按下前、按住、拖出后的点击区矩形。超出舍入误差就排查，取消后保留原状态。禁用与忙碌态再测一次。 |
+| Selection · 选中 | Limit permissions to one choice, then exercise two, the last single-row count and the first wrapping count. Reverse quickly and switch to forced colors. Check the selected item and keyboard focus separately. 模拟权限仅剩一项，再测两项、单行最大数和首次换行。快速反向切换，再开强制颜色，分别确认选中与键盘焦点。 |
+
 ## Report · 交付
 
 Use one line per issue with screen, reproduction, expected vs observed behavior, impact and smallest correction. Distinguish verified behavior from design intent. If no runtime exists, identify the missing check and provide a reproducible test.

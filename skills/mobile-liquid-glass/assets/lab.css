@@ -139,8 +139,7 @@ main svg {
   text-align: center;
   overflow-wrap: anywhere;
 }
-.picker b { font-weight: 550; }
-.picker :checked + span b { font-weight: 750; }
+.picker b { font-weight: 650; }
 .picker :checked + span svg { stroke-width: 2.5; }
 .lens {
   position: absolute;
@@ -214,6 +213,13 @@ dialog button { background: var(--ink); color: var(--fill); width: 100%; margin-
 }
 @media (forced-colors: active) {
   .landscape { display: none; }
-  .picker :checked + span { outline: 2px solid Highlight; outline-offset: -4px; }
+  .picker :checked + span::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border: 2px solid Highlight;
+    border-radius: inherit;
+    pointer-events: none;
+  }
   .picker :focus-visible + span, button:focus-visible { outline: 3px dashed ButtonText; outline-offset: 1px; }
 }
