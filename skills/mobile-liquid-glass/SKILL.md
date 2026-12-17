@@ -1,0 +1,31 @@
+---
+name: mobile-liquid-glass
+description: Design, implement or audit Liquid Glass navigation, controls and motion for mobile apps, responsive web, H5, mini programs and native UI. 用于移动端液态玻璃设计、实现与审查，处理导航、登录、搜索、分段选择、底部面板、动效、明暗主题与无障碍回退。
+---
+
+# Mobile Liquid Glass · 移动端液态玻璃
+
+Work in the user's language. Follow the host's design system and platform constraints. This skill can run offline.
+使用用户的语言。沿用项目的组件、品牌、字号、动效变量和平台约束。可离线使用。
+
+## Workflow
+
+1. **Identify the task.** Distinguish a critique, a design proposal and an implementation. For review only, report findings without editing. Identify the main action, scroll owner, safe areas and supported targets. Preserve behavior, permissions and disclosures.
+2. **Choose the surface.** Keep reading, forms and rows stable. Give the floating control layer one shared surface. Identify what passes behind it. On flat backgrounds a fine rim and solid fill may suffice. Protect the label before tuning translucency.
+3. **Define the interaction.** Keep targets still. Move the selection, never the hit area. Account for cancellation, focus, keyboard input, slow responses and rapid reversal. Make the solid, static state usable first.
+4. **Verify on the requested targets.** Exercise the real action with varied backgrounds and accessibility settings. Compare equivalent headings at the same viewport and text scale. Report measured results, test conditions, remaining risks and untested platforms. A screenshot alone cannot prove motion or touch behavior.
+
+## 工作方式
+
+1. **判断任务。** 只做评审时按影响列问题与修复建议。设计或实现时先找主操作、滚动容器、安全区和目标端，保留业务、权限与必要告知。
+2. **分配材质。** 让正文、列表、表单保持稳定。悬浮操作组共用一层材质，确认滚动时背后经过什么。纯色背景可只用细亮边和实色。先保文字清晰。
+3. **定义交互。** 先做可用的实色静态版本。移动选中底色，固定触控区。处理取消、焦点、键盘、慢响应和快速反向切换。
+4. **按端验证。** 实际操作并切换背景及辅助功能。同宽同字号比较同级标题。交代实测结果、环境、风险和未测平台。静态截图无法证明动效与触控体验。
+
+## Choose a reference · 按需阅读
+
+- [Surfaces & layout · 材质与布局](references/materials.md) — decide where to use glass, size controls and handle platform fallbacks. 选择材质、字号、触控和平台回退。
+- [Interaction · 动效与操作](references/motion.md) — implement navigation, selection, press, sheets and loading. 处理切换、按下、弹层与等待。
+- [Review matrix · 验收清单](references/review.md) — reproduce visual and behavioral failures with evidence. 复现问题，记录证据。
+- [Interactive example · 交互示例](assets/lab.html) — open locally or adapt this dependency-free HTML/CSS/JS example. 可离线打开或按需改写。
+- [Sources & decisions · 来源与取舍](references/sources.md) — consult only for rationale and attribution. 需要追溯设计依据时查阅。

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mobile Liquid Glass · 移动端液态玻璃"
+  short_description: "Design and test Liquid Glass UI · 设计与验证移动端液态玻璃交互"
+  default_prompt: "Use $mobile-liquid-glass to refine this screen and verify its motion and fallbacks. 保留品牌和业务流程，使用我的语言说明验证结果。"
